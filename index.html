@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>인사제도 개편에 따른 개인별 변동사항 조회</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #152a45;
+      --primary-light: #e8f0f8;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: linear-gradient(180deg, #eef3f9 0%, #f8fafc 45%, #f1f5f9 100%);
+      color: var(--slate-800);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.02em;
+      margin-bottom: 0;
+      word-break: keep-all;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--slate-500);
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    /* Search Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .rrn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rrn-front {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rrn-dash {
+      flex: 0 0 auto;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-500);
+      user-select: none;
+    }
+
+    .rrn-back-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rrn-back-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rrn-back-wrap input {
+      padding-right: 48px;
+    }
+
+    .toggle-mask-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .toggle-mask-btn:hover {
+      color: var(--primary);
+      background: var(--slate-100);
+    }
+
+    .rrn-mask-tail {
+      flex: 0 0 auto;
+      height: 46px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      background: var(--slate-100);
+      border: 1px dashed var(--slate-300);
+      color: var(--slate-500);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      user-select: none;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: var(--slate-50);
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .field input::placeholder {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .field input:disabled {
+      background: var(--slate-100);
+      color: var(--slate-500);
+      border-color: var(--slate-200);
+      cursor: not-allowed;
+    }
+
+    .toggle-mask-btn:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.05s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      height: 48px;
+      padding: 0 18px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-300);
+    }
+
+    .form-hint {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Alert / Error */
+    .alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 16px;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      word-break: keep-all;
+    }
+
+    .alert-locked {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1.5px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    /* Result Card */
+    #resultSection {
+      display: none;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    #resultSection.show {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .emp-id-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      background: var(--slate-100);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .profile-org {
+      font-size: 14px;
+      color: var(--slate-600);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-location {
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .badge-overseas {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-group {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge-func {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge-excluded {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Info Grid for Regular */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .info-box.highlight {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #1e3a5f 0%, #254e82 100%);
+      border-color: transparent;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px 22px;
+    }
+
+    .info-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    .info-box.highlight .info-label {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-box.highlight .info-value {
+      font-size: 26px;
+      color: #ffffff;
+    }
+
+    .info-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+
+    .info-box.highlight .info-sub {
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 0;
+    }
+
+    .info-box.wide {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 20px;
+    }
+
+    .info-box.wide .info-label {
+      margin-bottom: 2px;
+    }
+
+    .info-label-inline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .info-label-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .info-box.wide .info-value {
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .comp-notice {
+      grid-column: 1 / -1;
+      word-break: keep-all;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--slate-700);
+      line-height: 1.55;
+    }
+
+    /* Point & Schedule Notice Box */
+    .point-notice {
+      grid-column: 1 / -1;
+      word-break: keep-all;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1e3a8a;
+      line-height: 1.6;
+    }
+
+    .point-notice-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #1d4ed8;
+    }
+
+    .point-notice ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .point-notice li {
+      margin-bottom: 3px;
+    }
+
+    .point-notice li:last-child {
+      margin-bottom: 0;
+    }
+
+    .point-criteria-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #93c5fd;
+    }
+
+    .point-criteria-box {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .point-criteria-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 7px;
+    }
+
+    .criteria-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      padding: 3px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .criteria-row + .criteria-row {
+      border-top: 1px solid var(--slate-100);
+      margin-top: 3px;
+      padding-top: 5px;
+    }
+
+    .criteria-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+
+    .criteria-current-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .criteria-pts {
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .grade-pts-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .grade-pts-chip {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 6px 4px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grade-pts-chip .g-code {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-600);
+      line-height: 1.2;
+    }
+
+    .grade-pts-chip .g-val {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    /* Functional & Wage-Peak Grade View */
+    .func-grade-box,
+    .peak-grade-box {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .peak-grade-box {
+      background: linear-gradient(135deg, #1e3a5f 0%, #254e82 100%);
+    }
+
+    .func-grade-box .label,
+    .peak-grade-box .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 6px;
+    }
+
+    .func-grade-box .value,
+    .peak-grade-box .value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .func-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    /* Notice Box */
+    .notice-box {
+      background: var(--slate-50);
+      word-break: keep-all;
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--slate-700);
+      line-height: 1.6;
+    }
+
+    .notice-box.teal {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      border-left-color: var(--teal);
+      color: #134e4a;
+    }
+
+    .notice-box.amber {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      border-left-color: #d97706;
+      color: #78350f;
+    }
+
+    .notice-box strong {
+      font-weight: 700;
+    }
+
+    /* Reference Accordion */
+    .ref-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .ref-toggle {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .ref-toggle:hover {
+      background: var(--slate-50);
+    }
+
+    .ref-arrow {
+      transition: transform 0.2s;
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+
+    .ref-card.open .ref-arrow {
+      transform: rotate(180deg);
+    }
+
+    .ref-body {
+      display: none;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .ref-card.open .ref-body {
+      display: block;
+    }
+
+    .ref-desc {
+      font-size: 13px;
+      color: var(--slate-600);
+      margin-bottom: 12px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .ref-note {
+      font-size: 12px;
+      color: var(--slate-600);
+      margin-bottom: 0;
+      line-height: 1.6;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid var(--slate-200);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--slate-100);
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    td {
+      color: var(--slate-700);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--slate-500);
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .ref-note {
+        white-space: normal;
+        word-break: keep-all;
+        letter-spacing: -0.01em;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .rrn-group {
+        gap: 6px;
+      }
+      .rrn-back-area {
+        gap: 5px;
+      }
+      .rrn-mask-tail {
+        padding: 0 8px;
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+      .container {
+        padding: 24px 14px 48px;
+      }
+      .card {
+        padding: 20px;
+      }
+      .header h1 {
+        font-size: 22px;
+      }
+      .info-grid,
+      .func-meta-grid,
+      .point-criteria-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-box.highlight,
+      .info-box.wide {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-badge">인사제도 개편 안내</div>
+      <h1>인사제도 개편에 따른 개인별 변동사항 조회</h1>
+    </header>
+
+    <!-- Search Card -->
+    <section class="card">
+      <form id="searchForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="empId">사원번호</label>
+            <input type="text" id="empId" inputmode="numeric" placeholder="예: 23030201" required />
+          </div>
+          <div class="field">
+            <label for="empName">성명</label>
+            <input type="text" id="empName" placeholder="예: 홍길동" required />
+          </div>
+          <div class="field field-full">
+            <label for="empBirth">주민등록번호 (앞 6자리 - 뒷자리 앞 4자리)</label>
+            <div class="rrn-group">
+              <div class="rrn-front">
+                <input type="text" id="empBirth" inputmode="numeric" maxlength="6" placeholder="앞 6자리 (예: 900101)" aria-label="주민등록번호 앞 6자리" required />
+              </div>
+              <span class="rrn-dash" aria-hidden="true">-</span>
+              <div class="rrn-back-area">
+                <div class="rrn-back-wrap">
+                  <input type="password" id="empBack4" inputmode="numeric" maxlength="4" placeholder="앞 4자리" aria-label="주민등록번호 뒷자리 앞 4자리" required />
+                  <button type="button" id="toggleBack4" class="toggle-mask-btn" aria-label="뒷자리 표시 전환">보기</button>
+                </div>
+                <span class="rrn-mask-tail" aria-hidden="true">●●●</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">조회하기</button>
+          <button type="button" id="resetBtn" class="btn-secondary">초기화</button>
+        </div>
+        <div class="form-hint">
+          <span>※ 본인 확인을 위해 사원번호, 성명, 주민등록번호 앞 6자리 및 뒷자리 앞 4자리(7자리 중 성별번호 포함 앞 4자리)가 모두 일치해야 조회됩니다. (사원번호 앞자리 0 유무 무관 · 5회 실패 시 조회 영구 차단)</span>
+        </div>
+        <div id="errorAlert" class="alert alert-error" role="alert"></div>
+      </form>
+    </section>
+
+    <!-- Result Card -->
+    <section id="resultSection" class="card" aria-live="polite"></section>
+
+    <!-- Reference Guide Accordion -->
+    <section class="ref-card" id="refCard">
+      <button type="button" class="ref-toggle" id="refToggle" aria-expanded="false">
+        <span>참고: 직급체계 변경 기준</span>
+        <span class="ref-arrow">▼</span>
+      </button>
+      <div class="ref-body">
+        <p class="ref-desc">
+          인사제도 개편에 따라 일반직은 <strong>G3 ~ G1 (3단계)</strong> 및 <strong>승격포인트</strong> 체계로,
+          기능직은 <strong>Technician 5 ~ 1 (5단계)</strong> 체계로 전환됩니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>기존 직위</th>
+                <th>일반직 변경 직급</th>
+                <th>기능직 변경 직급</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>사원 5급 / 사원 4을 / 사원</td><td>G3(Associate)</td><td>Technician 5</td></tr>
+              <tr><td>대리</td><td>G3(Associate)</td><td>Technician 4</td></tr>
+              <tr><td>과장</td><td>G2(Professional)</td><td>Technician 3</td></tr>
+              <tr><td>차장</td><td>G2(Professional)</td><td>Technician 2</td></tr>
+              <tr><td>부장</td><td>G1(Lead)</td><td>Technician 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ref-note">
+          ※ 임금피크·촉탁직·계약직 및 26.10월 이후 입사자는 인사제도 개편에 따른 승격가급 관련 변동 사항이 적용되지 않습니다.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      조회 내용에 이상이 있거나 추가 문의사항이 있으신 경우 인사팀으로 문의해 주시기 바랍니다.
+    </footer>
+  </div>
+
+  <script>
+    // 직원 데이터는 Vercel 서버 API(/api/lookup)에만 암호화되어 보관됩니다.
+
+    const form = document.getElementById('searchForm');
+    const empIdInput = document.getElementById('empId');
+    const empNameInput = document.getElementById('empName');
+    const empBirthInput = document.getElementById('empBirth');
+    const empBack4Input = document.getElementById('empBack4');
+    const toggleBack4Btn = document.getElementById('toggleBack4');
+    const resetBtn = document.getElementById('resetBtn');
+    const errorAlert = document.getElementById('errorAlert');
+    const resultSection = document.getElementById('resultSection');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeId(val) {
+      const digits = String(val || '').replace(/[^0-9]/g, '');
+      return digits.replace(/^0+/, '');
+    }
+
+    function formatComp(comp, location) {
+      if (comp === null || comp === undefined || comp === 0) {
+        return { text: '해당 없음', sub: '' };
+      }
+      const isOverseas = location === '해외';
+      if (isOverseas) {
+        const isInt = Math.abs(comp - Math.round(comp)) < 1e-6;
+        const formatted = isInt
+          ? Math.round(comp).toLocaleString('en-US')
+          : comp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return { text: `USD ${formatted}`, sub: '해외 근무지 기준 (USD)' };
+      } else {
+        return { text: `${Math.round(comp).toLocaleString('ko-KR')}원`, sub: '국내 근무지 기준 (KRW)' };
+      }
+    }
+
+    function showError(msg) {
+      errorAlert.textContent = msg;
+      errorAlert.classList.add('show');
+      resultSection.classList.remove('show');
+      resultSection.innerHTML = '';
+    }
+
+    function clearError() {
+      errorAlert.textContent = '';
+      errorAlert.classList.remove('show');
+    }
+
+    function getIncentiveRate(grade) {
+      if (!grade) return '-';
+      if (grade.startsWith('G1')) return '15%';
+      if (grade.startsWith('G2')) return '13%';
+      if (grade.startsWith('G3')) return '10%';
+      return '-';
+    }
+
+    function renderResult(emp) {
+      const orgText = [emp.hq, emp.dept].filter(Boolean).join(' · ');
+
+      if (emp.type === 'regular') {
+        const compObj = formatComp(emp.comp, emp.location);
+        const hasComp = emp.comp !== null && emp.comp !== undefined && emp.comp > 0;
+        const isTopGrade = emp.grade && emp.grade.startsWith('G1');
+        const incentiveRate = getIncentiveRate(emp.grade);
+        let pointText = '-';
+        if (emp.points !== null && emp.points !== undefined) {
+          pointText = `${emp.points.toLocaleString('ko-KR')}P`;
+        } else if (isTopGrade) {
+          pointText = '해당 없음';
+        }
+
+        const hasNextPromo = Boolean(emp.nextPromo);
+        let promoText = emp.nextPromo || '해당 없음';
+        if (!emp.nextPromo && isTopGrade) {
+          promoText = '해당 없음';
+        }
+
+        const isG3 = emp.grade && emp.grade.startsWith('G3') && !emp.is4Eul;
+        const isG2 = emp.grade && emp.grade.startsWith('G2');
+
+        const criteriaSectionHtml = hasNextPromo
+          ? `
+            <div class="point-criteria-grid">
+              <div class="point-criteria-box">
+                <div class="point-criteria-label">직급별 승격 필요포인트</div>
+                <div class="criteria-row">
+                  <span class="criteria-step">G3 → G2 ${isG3 ? '<span class="criteria-current-tag">현재</span>' : ''}</span>
+                  <span class="criteria-pts">240점</span>
+                </div>
+                <div class="criteria-row">
+                  <span class="criteria-step">G2 → G1 ${isG2 ? '<span class="criteria-current-tag">현재</span>' : ''}</span>
+                  <span class="criteria-pts">300점</span>
+                </div>
+              </div>
+              <div class="point-criteria-box">
+                <div class="point-criteria-label">평가등급별 부여 포인트</div>
+                <div class="grade-pts-list">
+                  <div class="grade-pts-chip">
+                    <span class="g-code">OS</span>
+                    <span class="g-val">45점</span>
+                  </div>
+                  <div class="grade-pts-chip">
+                    <span class="g-code">ME</span>
+                    <span class="g-val">30점</span>
+                  </div>
+                  <div class="grade-pts-chip">
+                    <span class="g-code">NI</span>
+                    <span class="g-val">0점</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+          : '';
+
+        const pointNoticeHtml = isTopGrade
+          ? `
+            <div class="point-notice">
+              <div class="point-notice-title">※ 승격 안내</div>
+              <ul>
+                <li><strong>G1(Lead) → 임원</strong> 승격은 발탁제도로 운영되어 별도의 승격포인트 및 차기 승격예정일이 부여되지 않습니다.</li>
+                <li>매년 평가등급 및 종합적인 성과·역량 등을 고려하여 <strong>CEO 판단하에 결정</strong>됩니다.</li>
+              </ul>
+            </div>
+          `
+          : `
+            <div class="point-notice">
+              <div class="point-notice-title">※ 승격포인트 및 차기 승격예정일 안내</div>
+              <ul>
+                <li>매년 평가 결과에 따른 승격포인트는 <strong>차년도 2월</strong>에 반영됩니다.</li>
+                <li><strong>2026년 하반기 평가</strong>는 사전 공지드린 바와 같이 파일럿으로 운영되어, <strong>2027년도에 30포인트가 일괄 부여</strong>됩니다.</li>
+                <li>표기된 <strong>차기 승격예정일</strong>은 현재 기준 예정일이며, 향후 성과평가 결과 및 누적 승격포인트 충족 여부에 따라 <strong>승격심의(승격 POOL) 대상 포함 여부 및 실제 승격 시점이 결정</strong>됩니다.</li>
+                ${emp.is4Eul ? '<li><strong>사원 4을 → 4갑 승격 안내:</strong> 승격 시 <strong>90포인트</strong>가 필요하며, 승격 시 <strong>대졸초임 임금</strong>이 적용됩니다.</li>' : ''}
+              </ul>
+              ${criteriaSectionHtml}
+            </div>
+          `;
+
+        resultSection.innerHTML = `
+          <div class="profile-header">
+            <div>
+              <div class="profile-name-row">
+                <span class="profile-name">${escapeHtml(emp.name)}</span>
+                <span class="emp-id-pill">사번 ${escapeHtml(emp.id)}</span>
+              </div>
+              <div class="profile-org">${escapeHtml(orgText || '-')}</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="info-label">직군</div>
+              <div class="info-value">${escapeHtml(emp.jobGroup)}</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">변경 직급</div>
+              <div class="info-value">${escapeHtml(emp.grade || '-')}</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">승격포인트</div>
+              <div class="info-value">${escapeHtml(pointText)}</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">차기 승격예정일</div>
+              <div class="info-value">${escapeHtml(promoText)}</div>
+            </div>
+
+            ${pointNoticeHtml}
+
+            <div class="info-box wide">
+              <div>
+                <div class="info-label info-label-inline">조직인센티브 Target 지급율 <span class="info-label-tag">2027년부터 시행</span></div>
+                <div class="info-sub">${escapeHtml(emp.grade || '')} 기준</div>
+              </div>
+              <div class="info-value">${escapeHtml(incentiveRate)}</div>
+            </div>
+
+            <div class="info-box highlight">
+              <div>
+                <div class="info-label">승격보상액</div>
+                ${compObj.sub ? `<div class="info-sub">${escapeHtml(compObj.sub)}</div>` : ''}
+              </div>
+              <div class="info-value">${escapeHtml(compObj.text)}</div>
+            </div>
+
+            ${hasComp ? '<div class="comp-notice">※ 상기 승격보상액은 <strong>2027년 1월 연봉에 산입</strong>되어 반영됩니다.</div>' : ''}
+          </div>
+        `;
+      } else if (emp.type === 'functional') {
+        resultSection.innerHTML = `
+          <div class="profile-header">
+            <div>
+              <div class="profile-name-row">
+                <span class="profile-name">${escapeHtml(emp.name)}</span>
+                <span class="emp-id-pill">사번 ${escapeHtml(emp.id)}</span>
+              </div>
+              <div class="profile-org">${escapeHtml(emp.dept || '-')}</div>
+            </div>
+          </div>
+
+          <div class="func-grade-box">
+            <div class="label">신규 부여 직급</div>
+            <div class="value">${escapeHtml(emp.grade || '-')}</div>
+          </div>
+
+          <div class="notice-box teal">
+            <strong>기능직</strong> 직군은 별도의 승격포인트가 부여되지 않으며(추천제), 인사제도 개편에 따라 신규 직급(Technician 1~5)이 부여됩니다.<br />
+            사원 5급/4을의 경우 <strong>2년 자동승격</strong>이 별도 적용됩니다.
+          </div>
+        `;
+      } else if (emp.type === 'excluded') {
+        let excludedMsg = '';
+        let peakGradeHtml = '';
+        if (emp.reason === '임금피크') {
+          excludedMsg = `
+            <strong>임금피크제</strong> 적용 대상자로, 이번 인사제도 개편에 따른 변동 사항이 없으며
+            <strong>승격 및 임금인상 대상에 해당하지 않습니다.</strong>
+          `;
+          if (emp.grade) {
+            peakGradeHtml = `
+              <div class="peak-grade-box">
+                <div class="label">변경 직급</div>
+                <div class="value">${escapeHtml(emp.grade)}</div>
+              </div>
+            `;
+          }
+        } else {
+          excludedMsg = `
+            <strong>${escapeHtml(emp.reason)}</strong> 대상자로, 이번 인사제도 개편에 따른 변동 사항이 없으며
+            <strong>계약직으로서 매년 계약 조건에 따라 급여 동결 또는 협의를 진행합니다.</strong>
+          `;
+        }
+
+        resultSection.innerHTML = `
+          <div class="profile-header">
+            <div>
+              <div class="profile-name-row">
+                <span class="profile-name">${escapeHtml(emp.name)}</span>
+                <span class="emp-id-pill">사번 ${escapeHtml(emp.id)}</span>
+              </div>
+              <div class="profile-org">${escapeHtml(orgText || '-')}</div>
+            </div>
+          </div>
+
+          ${peakGradeHtml}
+
+          <div class="notice-box amber">
+            ${excludedMsg}
+          </div>
+        `;
+      }
+
+      resultSection.classList.add('show');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    empBirthInput.addEventListener('input', function () {
+      const cleaned = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+      if (this.value !== cleaned) this.value = cleaned;
+      if (cleaned.length === 6) {
+        empBack4Input.focus();
+      }
+    });
+
+    empBack4Input.addEventListener('input', function () {
+      const cleaned = this.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (this.value !== cleaned) this.value = cleaned;
+    });
+
+    toggleBack4Btn.addEventListener('click', function () {
+      const isHidden = empBack4Input.type === 'password';
+      empBack4Input.type = isHidden ? 'text' : 'password';
+      toggleBack4Btn.textContent = isHidden ? '숨김' : '보기';
+      empBack4Input.focus();
+    });
+
+    const MAX_FAIL_ATTEMPTS = 5;
+    const LOCK_STORAGE_KEY = 'shinsung_hr_grade_lookup_lock_v1';
+    const WINDOW_NAME_PREFIX = 'SHINSUNG_HR_LOCK_V1:';
+    const LOCKED_MESSAGE = '본인 확인에 5회 실패하여 조회 기능이 영구 차단되었습니다. 추가 확인이 필요하신 경우 인사팀으로 문의해 주시기 바랍니다.';
+    let memLockState = { count: 0, locked: false };
+
+    function parseLockState(raw) {
+      if (!raw) return null;
+      try {
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== 'object') return null;
+        const count = Number(obj.count) || 0;
+        const locked = Boolean(obj.locked) || count >= MAX_FAIL_ATTEMPTS;
+        return { count: Math.max(0, Math.min(MAX_FAIL_ATTEMPTS, count)), locked };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function readCookieLockState() {
+      try {
+        const parts = document.cookie ? document.cookie.split(';') : [];
+        for (let i = 0; i < parts.length; i++) {
+          const item = parts[i].trim();
+          if (item.indexOf(LOCK_STORAGE_KEY + '=') === 0) {
+            return parseLockState(decodeURIComponent(item.slice(LOCK_STORAGE_KEY.length + 1)));
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function getAttemptState() {
+      let maxCount = memLockState.count;
+      let isLocked = memLockState.locked;
+      const sources = [];
+
+      try { sources.push(parseLockState(localStorage.getItem(LOCK_STORAGE_KEY))); } catch (e) {}
+      try { sources.push(parseLockState(sessionStorage.getItem(LOCK_STORAGE_KEY))); } catch (e) {}
+      sources.push(readCookieLockState());
+      try {
+        if (typeof window.name === 'string' && window.name.indexOf(WINDOW_NAME_PREFIX) === 0) {
+          sources.push(parseLockState(window.name.slice(WINDOW_NAME_PREFIX.length)));
+        }
+      } catch (e) {}
+
+      for (let i = 0; i < sources.length; i++) {
+        const s = sources[i];
+        if (!s) continue;
+        if (s.count > maxCount) maxCount = s.count;
+        if (s.locked) isLocked = true;
+      }
+
+      if (maxCount >= MAX_FAIL_ATTEMPTS) {
+        maxCount = MAX_FAIL_ATTEMPTS;
+        isLocked = true;
+      }
+
+      const merged = { count: maxCount, locked: isLocked };
+      memLockState = merged;
+      return merged;
+    }
+
+    function saveAttemptState(count, locked) {
+      const normalized = {
+        count: locked ? MAX_FAIL_ATTEMPTS : Math.max(0, Math.min(MAX_FAIL_ATTEMPTS, count)),
+        locked: Boolean(locked) || count >= MAX_FAIL_ATTEMPTS
+      };
+      memLockState = normalized;
+      const serialized = JSON.stringify(normalized);
+
+      try { localStorage.setItem(LOCK_STORAGE_KEY, serialized); } catch (e) {}
+      try { sessionStorage.setItem(LOCK_STORAGE_KEY, serialized); } catch (e) {}
+      try { window.name = WINDOW_NAME_PREFIX + serialized; } catch (e) {}
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          document.cookie = `${LOCK_STORAGE_KEY}=${encodeURIComponent(serialized)}; max-age=315360000; path=/; SameSite=Lax`;
+        }
+      } catch (e) {}
+
+      return normalized;
+    }
+
+    function enforcePermanentLockUI() {
+      empIdInput.value = '';
+      empNameInput.value = '';
+      empBirthInput.value = '';
+      empBack4Input.value = '';
+      empBack4Input.type = 'password';
+      toggleBack4Btn.textContent = '보기';
+
+      empIdInput.disabled = true;
+      empNameInput.disabled = true;
+      empBirthInput.disabled = true;
+      empBack4Input.disabled = true;
+      toggleBack4Btn.disabled = true;
+      submitBtn.disabled = true;
+      resetBtn.disabled = true;
+      submitBtn.textContent = '조회 차단됨';
+
+      resultSection.classList.remove('show');
+      resultSection.innerHTML = '';
+
+      errorAlert.classList.remove('alert-error');
+      errorAlert.classList.add('alert-locked');
+      errorAlert.textContent = LOCKED_MESSAGE;
+      errorAlert.classList.add('show');
+    }
+
+    function handleLookupFailure() {
+      const prev = getAttemptState();
+      const nextCount = prev.count + 1;
+      const nextState = saveAttemptState(nextCount, nextCount >= MAX_FAIL_ATTEMPTS);
+
+      if (nextState.locked) {
+        enforcePermanentLockUI();
+      } else {
+        errorAlert.classList.remove('alert-locked');
+        errorAlert.classList.add('alert-error');
+        showError(`입력하신 사원번호, 성명, 주민등록번호가 일치하는 정보가 없습니다. 입력 정보를 다시 확인해 주세요. (실패 ${nextState.count}/${MAX_FAIL_ATTEMPTS}회 · 5회 실패 시 조회 영구 차단)`);
+      }
+    }
+
+    // 페이지 로드 시 기존 차단 상태 즉시 반영
+    (function initLockCheck() {
+      const state = getAttemptState();
+      if (state.locked) {
+        saveAttemptState(MAX_FAIL_ATTEMPTS, true);
+        enforcePermanentLockUI();
+      }
+    })();
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      if (getAttemptState().locked) {
+        enforcePermanentLockUI();
+        return;
+      }
+
+      clearError();
+      errorAlert.classList.remove('alert-locked');
+      errorAlert.classList.add('alert-error');
+
+      const rawId = empIdInput.value.trim();
+      const rawName = empNameInput.value.trim().replace(/\s+/g, '');
+      const rawBirth = empBirthInput.value.trim().replace(/[^0-9]/g, '');
+      const rawBack4 = empBack4Input.value.trim().replace(/[^0-9]/g, '');
+      const normId = normalizeId(rawId);
+
+      if (!normId || !rawName || !rawBirth || !rawBack4) {
+        showError('사원번호, 성명, 주민등록번호 앞 6자리 및 뒷자리 앞 4자리를 모두 입력해 주세요.');
+        return;
+      }
+
+      if (rawBirth.length !== 6) {
+        showError('주민등록번호 앞자리 6자리를 정확히 입력해 주세요. (예: 900101)');
+        return;
+      }
+
+      if (rawBack4.length !== 4) {
+        showError('주민등록번호 뒷자리 앞 4자리를 정확히 입력해 주세요. (7자리 중 성별번호 포함 앞 4자리)');
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        showError('이 페이지는 보안상 서버(Vercel)에 배포된 링크에서만 조회할 수 있습니다.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '조회 중...';
+
+      try {
+        const response = await fetch('/api/lookup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            empId: rawId,
+            empName: rawName,
+            empBirth: rawBirth,
+            empBack4: rawBack4
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.status === 404) {
+          handleLookupFailure();
+          return;
+        }
+
+        if (!response.ok || !data.ok || !data.employee) {
+          showError(data.error || '조회 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+          return;
+        }
+
+        saveAttemptState(0, false);
+        renderResult(data.employee);
+      } catch (err) {
+        showError('서버 연결에 실패했습니다. 네트워크 상태를 확인하시거나 잠시 후 다시 시도해 주세요.');
+      } finally {
+        if (getAttemptState().locked) {
+          enforcePermanentLockUI();
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '조회하기';
+        }
+      }
+    });
+
+    resetBtn.addEventListener('click', function () {
+      if (getAttemptState().locked) {
+        enforcePermanentLockUI();
+        return;
+      }
+      empIdInput.value = '';
+      empNameInput.value = '';
+      empBirthInput.value = '';
+      empBack4Input.value = '';
+      empBack4Input.type = 'password';
+      toggleBack4Btn.textContent = '보기';
+      clearError();
+      resultSection.classList.remove('show');
+      resultSection.innerHTML = '';
+      empIdInput.focus();
+    });
+
+    // Reference accordion
+    const refCard = document.getElementById('refCard');
+    const refToggle = document.getElementById('refToggle');
+    refToggle.addEventListener('click', function () {
+      const isOpen = refCard.classList.toggle('open');
+      refToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  </script>
+</body>
+</html>
